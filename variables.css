@@ -1,0 +1,32 @@
+:root {
+  /* Light mode defaults */
+  --text-color: #000000; /* primary text */
+  --text-color-muted: #545454; /* requested gray */
+  --text-color-darkmode: #d9d9d9; /* dark mode text */
+  --bg-image: url('images/bg-light.png');
+  --divider-color: rgba(15,23,42,0.12);
+  --inverse-text-color: #d9d9d9; /* opposite for button hover */
+  --header-surface: rgba(255,255,255,0.78);
+  --chat-surface: rgba(255,255,255,0.28);
+}
+
+/* Dark mode namespace: apply by adding data-theme="dark" on html or body */
+[data-theme="dark"] {
+  --text-color: #d9d9d9;
+  --bg-image: url('images/bg-dark.png');
+  --divider-color: rgba(217,217,217,0.18);
+  --inverse-text-color: #0f172a;
+  --header-surface: rgba(0,0,0,0.35);
+  --chat-surface: rgba(0,0,0,0.24);
+}
+
+/* Light mode explicit (optional) */
+[data-theme="light"] {
+  --text-color: #000000;
+  --bg-image: url('images/bg-light.png');
+  --divider-color: rgba(15,23,42,0.12);
+  --inverse-text-color: #d9d9d9;
+  --header-surface: rgba(255,255,255,0.78);
+  --chat-surface: rgba(255,255,255,0.28);
+}
+

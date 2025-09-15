@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haber Lingo</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="variables.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light" class="chat-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="nav-group nav-left">
+        <a href="chatbot-lingo.html" class="nav-link active">Haber Lingo</a>
+        <a href="chatbot-history.html" class="nav-link">Tarih Spikeri</a>
+        <a href="chatbot-assistant.html" class="nav-link">Asistan Manşet</a>
+      </nav>
+      <a href="index.html" class="brand" aria-label="Ana sayfa">
+        <img src="images/logo.png" alt="AA Logo" class="brand-logo" />
+      </a>
+      <nav class="nav-group nav-right">
+        <span class="nav-link nav-disabled">Yansıma</span>
+        <span class="nav-link nav-disabled">Muhabir</span>
+        <span class="nav-link nav-disabled">Rewind 2025</span>
+      </nav>
+      <button class="theme-toggle" aria-label="Tema değiştir" title="Tema değiştir">
+        <span class="toggle-icon">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="chat-container">
+    <div class="chat-customization">
+      <h3>İngilizce Seviyesi</h3>
+      <div class="customization-options">
+        <div class="customization-option selected">
+          <input type="radio" id="beginner" name="level" value="beginner" checked>
+          <label for="beginner">Başlangıç</label>
+        </div>
+        <div class="customization-option">
+          <input type="radio" id="intermediate" name="level" value="intermediate">
+          <label for="intermediate">Orta</label>
+        </div>
+        <div class="customization-option">
+          <input type="radio" id="advanced" name="level" value="advanced">
+          <label for="advanced">İleri</label>
+        </div>
+      </div>
+    </div>
+    <div class="chat-main">
+      <div class="chat-window">
+        <div class="chat-welcome"><div class="chat-welcome-text">Konuşmayı başlat.</div></div>
+        <div class="chat-messages"></div>
+        <div class="chat-input-bar">
+          <input class="chat-input" placeholder="Mesaj gönder." />
+          <button class="chat-send" aria-label="Gönder">↑</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="theme.js"></script>
+  <script>
+    (function(){
+      var input = document.querySelector('.chat-input');
+      var welcome = document.querySelector('.chat-welcome');
+      if (!input || !welcome) return;
+      function hideWelcome(){ welcome.style.display = 'none'; }
+      input.addEventListener('input', function(){ if (input.value && input.value.trim() !== '') hideWelcome(); });
+      document.querySelector('.chat-send')?.addEventListener('click', hideWelcome);
+      input.addEventListener('keydown', function(e){ if (e.key === 'Enter') hideWelcome(); });
+      
+      // Customization options
+      var options = document.querySelectorAll('.customization-option');
+      options.forEach(function(option) {
+        option.addEventListener('click', function() {
+          // Remove selected class from all options
+          options.forEach(function(opt) {
+            opt.classList.remove('selected');
+          });
+          // Add selected class to clicked option
+          this.classList.add('selected');
+          // Check the radio button
+          var radio = this.querySelector('input[type="radio"]');
+          if (radio) {
+            radio.checked = true;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
